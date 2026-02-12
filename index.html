@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff1493, #ff69b4, #ff85c1);
+    font-family: 'Courier New', monospace;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    top: 30%;
+    transform: translateY(-30%);
+}
+
+h1 {
+    font-size: 50px;
+    text-shadow: 0 0 15px #ff69b4;
+    animation: fadeIn 2s ease-in-out;
+}
+
+#typing {
+    font-size: 28px;
+    margin-top: 20px;
+    min-height: 50px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 20px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff1493;
+    box-shadow: 0 0 20px #fff;
+}
+
+#yesBtn:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 40px #fff;
+}
+
+#noBtn {
+    background: #ff1493;
+    color: white;
+    position: absolute;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.heart {
+    position: absolute;
+    color: #ffc0cb;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    100% { transform: translateY(-10vh); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hey KARISHMA 💗</h1>
+    <div id="typing"></div>
+    <br>
+    <button id="yesBtn" onclick="sayYes()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveButton()">NO 😅</button>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = "Every time I see you, the world feels a little more pink... a little more special. So today I just want to ask you one thing...";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+
+typeWriter();
+
+function sayYes() {
+    document.body.innerHTML = `
+    <div style="background:linear-gradient(135deg,#ff1493,#ff69b4);height:100vh;text-align:center;color:white;padding-top:20%;">
+        <h1 style="font-size:60px;text-shadow:0 0 20px white;">SHE SAID YES 💗💍</h1>
+        <p style="font-size:30px;">Officially the luckiest guy alive 😌</p>
+    </div>`;
+}
+
+function moveButton() {
+    var button = document.getElementById("noBtn");
+    var x = Math.random() * window.innerWidth;
+    var y = Math.random() * window.innerHeight;
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
